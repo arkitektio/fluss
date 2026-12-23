@@ -141,7 +141,6 @@ def python_flow_definition(flow: PythonFlow) -> DefinitionInput:
         stateful=False,
         is_dev=False,
         collections=(),
-        port_groups=(),
         is_test_for=(),
     )
 

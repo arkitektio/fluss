@@ -204,7 +204,6 @@ def test_a_real_action_with_ports_deeper_than_its_fragment_stubs_loosely() -> No
             "collections": [],
             "isDev": False,
             "isTestFor": [],
-            "portGroups": [],
             "stateful": False,
         }
     )
@@ -593,7 +592,6 @@ def test_the_manifest_sent_carries_each_actions_typed_ports_and_nothing_else() -
             "collections": [],
             "isDev": False,
             "isTestFor": [],
-            "portGroups": [],
             "stateful": False,
         }
     )

@@ -282,7 +282,6 @@ def build_run_python_flow_definition(
         stateful=False,
         is_dev=False,
         collections=(),
-        port_groups=(),
         is_test_for=(),
     )
 

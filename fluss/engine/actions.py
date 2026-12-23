@@ -117,7 +117,6 @@ def build_run_flow_definition(
         stateful=False,
         isDev=False,
         collections=(),
-        portGroups=(),
         isTestFor=(),
     )
 

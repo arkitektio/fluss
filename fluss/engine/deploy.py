@@ -80,7 +80,6 @@ def flow_definition(flow: Flow) -> DefinitionInput:
         stateful=False,
         is_dev=False,
         collections=(),
-        port_groups=(),
         is_test_for=(),
     )
 
