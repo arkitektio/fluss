@@ -78,7 +78,6 @@ def flow_definition(flow: Flow) -> DefinitionInput:
         ),
         returns=tuple(_as_return(port) for port in yielded),
         stateful=False,
-        is_dev=False,
         collections=(),
         is_test_for=(),
     )

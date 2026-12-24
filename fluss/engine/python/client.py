@@ -139,7 +139,6 @@ def python_flow_definition(flow: PythonFlow) -> DefinitionInput:
             for port in flow.returns
         ),
         stateful=False,
-        is_dev=False,
         collections=(),
         is_test_for=(),
     )

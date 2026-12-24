@@ -224,7 +224,6 @@ type ArgPort {
   description: String
   identifier: Identifier
   nullable: Boolean!
-  effects: [Effect!]
   children: [ArgPort!]
   choices: [Choice!]
   referenceUnit: String
@@ -265,9 +264,6 @@ input ArgPortInput {
   Whether the port is nullable or not. If the port is nullable, it can be set to null. If the port is not nullable, it cannot be set to null
   """
   nullable: Boolean! = false
-
-  """The effects of the port"""
-  effects: [EffectInput!] = null
 
   """
   The values the port accepts (required for ENUM; optional for INT, FLOAT, STRING). Rendered by CHOICE widgets.
@@ -761,18 +757,6 @@ input CustomAssignWidgetInput @unionElementOf(union: "AssignWidgetInput", discri
   fallback: AssignWidgetInput = null
 }
 
-"""An effect whose behaviour is entirely defined by its call."""
-type CustomEffect implements Effect {
-  """
-  The full call tree as raw JSON, so deep trees are not truncated by fragment depth.
-  """
-  callJson: JSONSerializable!
-  kind: EffectKind!
-  call: UtilCall!
-  dependencies: [String!]!
-  source: String
-}
-
 """A catalog component rendered for a returned value."""
 type CustomReturnWidget implements ReturnWidget {
   kind: ReturnWidgetKind!
@@ -843,55 +827,6 @@ input DynamicValueInput {
   The path the prop reads: a root (`self`, `deps`, `args`, `task`, `queries`, `subscriptions`, `viewer`, `then`, `event`, `error`), a local, a loop variable or a record, and what follows it.
   """
   path: String = null
-}
-
-interface Effect {
-  """
-  The full call tree as raw JSON, so deep trees are not truncated by fragment depth.
-  """
-  callJson: JSONSerializable!
-  kind: EffectKind!
-  call: UtilCall!
-  dependencies: [String!]!
-  source: String
-}
-
-"\n    An effect is a way to modify a port based on a condition. For example,\n    you could have an effect that hides the port if another port meets a condition,\n    e.g. when the user selects a certain option in a dropdown, another port is hidden.\n\n    The condition is a pure blok UtilCall (`call`) evaluated client-side against the\n    catalog; it must return a boolean deciding whether the effect applies. `dependencies`\n    is the authoritative list of other ports the call may reference (plus `value` for the\n    port's own value).\n    "
-input EffectInput {
-  """
-  The pure blok UtilCall, evaluated client-side against the catalog, that decides whether the effect applies. It must return a boolean. Argument value_paths may only reference names listed in `dependencies`, plus `value` for the port's own value.
-  """
-  call: UtilCallInput!
-
-  """
-  The form-field subscription list of the effect: the keys of the other ports whose values the call may reference. This list is authoritative: a value_path in the call may only reference these names (plus `value` for the port's own value). Use the .. syntax to traverse the tree of ports, e.g. 'foo..bar' for the child 'bar' of port 'foo'.
-  """
-  dependencies: [String!] = []
-
-  """
-  The message to display when the effect is applied (if it is a message effect)
-  """
-  message: String = null
-
-  """The kind of the effect. Can be either message, hide or custom"""
-  kind: EffectKind!
-
-  """
-  Whether to fade out the port when the effect is applied (if it is a hide effect)
-  """
-  fade: Boolean = true
-
-  """
-  The authoring expression the call was compiled from (informational; never parsed or validated by the server).
-  """
-  source: String = null
-}
-
-"""The kind of effect."""
-enum EffectKind {
-  MESSAGE
-  HIDE
-  CUSTOM
 }
 
 """
@@ -1167,18 +1102,6 @@ enum GraphNodeKind {
   AGENT_SUBFLOW
 }
 
-type HideEffect implements Effect {
-  """
-  The full call tree as raw JSON, so deep trees are not truncated by fragment depth.
-  """
-  callJson: JSONSerializable!
-  kind: EffectKind!
-  call: UtilCall!
-  dependencies: [String!]!
-  source: String
-  fade: Boolean!
-}
-
 """
 The `Identifier` scalar is a structure identifier of the form `@package/key` (e.g. `@mikro/image`) that types STRUCTURE, MEMORY_STRUCTURE and INTERFACE ports
 """
@@ -1278,18 +1201,6 @@ enum MapStrategy {
   MAP
   MAP_TO
   MAP_FROM
-}
-
-type MessageEffect implements Effect {
-  """
-  The full call tree as raw JSON, so deep trees are not truncated by fragment depth.
-  """
-  callJson: JSONSerializable!
-  kind: EffectKind!
-  call: UtilCall!
-  dependencies: [String!]!
-  source: String
-  message: String!
 }
 
 type Mutation {
@@ -1454,6 +1365,21 @@ enum PortKind {
   A physical quantity with a unit; `reference_unit` required, `dimension` derived. No children.
   """
   QUANTITY
+
+  """
+  A catalog prop that holds a call (onClick); its children are the payload it is called with. Never an agent's port.
+  """
+  CALLBACK
+
+  """
+  A catalog prop that names a file an app registered (`self.assets.<name>`). No children. Never an agent's port.
+  """
+  ASSET
+
+  """
+  A catalog prop that reads and writes a local (`bind`); its one child, keyed '...', is what it writes. Never an agent's port.
+  """
+  BINDING
 }
 
 """The 2D canvas position (x, y) of a node in the flow editor."""
@@ -2273,7 +2199,6 @@ type ReturnPort {
   description: String
   identifier: Identifier
   nullable: Boolean!
-  effects: [Effect!]
   children: [ReturnPort!]
   choices: [Choice!]
   referenceUnit: String
@@ -2312,9 +2237,6 @@ input ReturnPortInput {
   Whether the port is nullable or not. If the port is nullable, it can be set to null. If the port is not nullable, it cannot be set to null
   """
   nullable: Boolean! = false
-
-  """The effects of the port"""
-  effects: [EffectInput!] = null
 
   """
   The values the port accepts (required for ENUM; optional for INT, FLOAT, STRING). Rendered by CHOICE widgets.

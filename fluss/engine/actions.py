@@ -115,7 +115,6 @@ def build_run_flow_definition(
         args=(flow_port, kwargs_port),
         returns=(returns_port,),
         stateful=False,
-        isDev=False,
         collections=(),
         isTestFor=(),
     )

@@ -280,7 +280,6 @@ def build_run_python_flow_definition(
         args=(flow_port, kwargs_port),
         returns=(returns_port,),
         stateful=False,
-        is_dev=False,
         collections=(),
         is_test_for=(),
     )

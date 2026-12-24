@@ -186,17 +186,6 @@ fragment FlussChildReturnPort on ReturnPort {
   nullable
 }
 
-fragment FlussCustomEffect on CustomEffect {
-  __typename
-  kind
-}
-
-fragment FlussMessageEffect on MessageEffect {
-  __typename
-  kind
-  message
-}
-
 fragment Validator on Validator {
   call {
     ...FlussUtilCall
@@ -214,17 +203,6 @@ fragment FlussArgPort on ArgPort {
   label
   nullable
   description
-  effects {
-    kind
-    call {
-      ...FlussUtilCall
-    }
-    callJson
-    source
-    dependencies
-    ...FlussCustomEffect
-    ...FlussMessageEffect
-  }
   widget {
     __typename
     kind
@@ -256,17 +234,6 @@ fragment FlussReturnPort on ReturnPort {
   label
   nullable
   description
-  effects {
-    kind
-    call {
-      ...FlussUtilCall
-    }
-    callJson
-    source
-    dependencies
-    ...FlussCustomEffect
-    ...FlussMessageEffect
-  }
   widget {
     __typename
     kind
