@@ -128,11 +128,12 @@ async def test_asubscribe_goes_through_the_client() -> None:
 
 
 @pytest.mark.asyncio
-async def test_unset_arguments_are_still_sent() -> None:
-    """fluss's wire behaviour, kept through the rewrite: no exclude_unset."""
+async def test_unset_arguments_are_left_to_the_server() -> None:
+    """The server refuses a null where it has a default of its own; a null meant is sent."""
     mine = client()
     await mine.aexecute(GetFlow, {"id": "flow-1"})
-    assert sent(mine) == [{"id": "flow-1", "note": None}]
+    await mine.aexecute(GetFlow, {"id": "flow-1", "note": None})
+    assert sent(mine) == [{"id": "flow-1"}, {"id": "flow-1", "note": None}]
 
 
 def test_run_flow_takes_its_clients_and_task_by_injection() -> None:

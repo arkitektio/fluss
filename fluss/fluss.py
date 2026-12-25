@@ -90,8 +90,11 @@ class Fluss(Composition, FlussApi):
     def _serialize(
         self, operation: type[TOperation], variables: dict[str, Any]
     ) -> dict[str, Any]:
-        # fluss sends every argument, set or not (no exclude_unset), as it always has.
-        return operation.Arguments(**variables).model_dump(by_alias=True)
+        # An argument that was not set stays off the wire (exclude_unset): the server fills
+        # in its own default, and refuses a null where the default is not one.
+        return operation.Arguments(**variables).model_dump(
+            by_alias=True, exclude_unset=True
+        )
 
     def _headers(self, task: TaskLike | None = None) -> dict[str, Any] | None:
         """The per-call headers: the provenance token of the task this call is for.
