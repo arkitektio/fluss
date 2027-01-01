@@ -303,6 +303,9 @@ class FakeTask:
                 raise
         return {"return0": f"{kwargs['image']}-mask"}
 
+    async def arecord(self, fn: Callable[[], Awaitable[Any]], key: str) -> Any:  # noqa: ANN401
+        return await fn()
+
     async def alog(self, text: str, level: LogLevel) -> None:
         self.logs.append((text, level))
 

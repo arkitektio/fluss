@@ -26,7 +26,7 @@ dependencies = [
 engine = ["rekuest>=19", "arkitekt-runtime>=11"]
 # `fluss.engine.python` runs Python flows on rekuest; checking and running a source is
 # fluss-monty's, which the fluss server validates with too.
-python = ["rekuest>=19", "arkitekt-runtime>=11", "fluss-monty>=1"]
+python = ["rekuest>=19", "arkitekt-runtime>=11", "fluss-monty>=1.1"]
 
 
 # `_tested.json` is written by the integration tests (the server version they ran against)

@@ -31,6 +31,7 @@ from arkitekt_spec.actions import (
 from arkitekt_spec.declare.actors.actify import derive_implementation_details
 from arkitekt_spec.declare.actors.types import ImplementationDetails, RegisterConfig
 from arkitekt_spec.declare.bundle import Bundle
+from arkitekt_spec.declare.errors import NonDeterministicWorkflow
 from arkitekt_spec.declare.protocol.types import AnyFunction
 from arkitekt_spec.declare.structures.registry import StructureRegistry
 from arkitekt_spec.declare.task import LogLevel
@@ -220,6 +221,10 @@ async def run_python_flow(
             limits=PythonFlowLimits(),
             print_callback=log,
             os_policy=os_policy,
+            # Gathered calls are handed back in the order the first attempt got them, so a
+            # resumed run takes its path; one that cannot is not caught by the flow.
+            record=task.arecord,
+            fatal=(NonDeterministicWorkflow,),
         )
         status = PythonRunStatus.COMPLETED
         return returns

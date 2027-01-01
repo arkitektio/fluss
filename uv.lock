@@ -534,7 +534,7 @@ requires-dist = [
     { name = "arkitekt-runtime", marker = "extra == 'python'", specifier = ">=11" },
     { name = "arkitekt-spec", specifier = ">=14.1" },
     { name = "fakts", specifier = ">=6.1" },
-    { name = "fluss-monty", marker = "extra == 'python'", specifier = ">=1" },
+    { name = "fluss-monty", marker = "extra == 'python'", specifier = ">=1.1" },
     { name = "rath", specifier = ">=4.1.1" },
     { name = "rekuest", marker = "extra == 'engine'", specifier = ">=19" },
     { name = "rekuest", marker = "extra == 'python'", specifier = ">=19" },
@@ -560,15 +560,15 @@ dev = [
 
 [[package]]
 name = "fluss-monty"
-version = "1.0.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "pydantic-monty" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b2/c8/7d86e5174db8d12fc587539966a0eb2828da0acf9ea51ee92b3e2ae9078c/fluss_monty-1.0.0.tar.gz", hash = "sha256:055523ab83ac9d5dc668c24cd4530a6867a0ccea27aacbb8594801096cc1c61a", size = 27323, upload-time = "2026-10-15T12:02:54.583Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/34/ef/ca66d277e6a0dd792b0983f79b1adbe318e2c95b2908664f6fa15946ca52/fluss_monty-1.1.0.tar.gz", hash = "sha256:1618fb512ee190233caf5cc21375c579f5a402a3d12cd3cba6344047f398084e", size = 35348, upload-time = "2027-01-01T19:58:04.357Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/da/c3/796d9332bd6308218edb7841cfe03b63d9c743d432b051bb555618af93cb/fluss_monty-1.0.0-py3-none-any.whl", hash = "sha256:530609b1454f2fa6efa5185beec316ea0a62b2713cd958a99d1f7b67a24c5934", size = 29685, upload-time = "2026-10-15T12:02:53.117Z" },
+    { url = "https://files.pythonhosted.org/packages/21/47/90d13f1684ffab305e99277ee49afe2a0bf77be2ba504428d0cd1de03d29/fluss_monty-1.1.0-py3-none-any.whl", hash = "sha256:04148b632e474516339ac926ee84bbcbfff4f692367651a9b9aef52ba72f640a", size = 39473, upload-time = "2027-01-01T19:58:03.449Z" },
 ]
 
 [[package]]
